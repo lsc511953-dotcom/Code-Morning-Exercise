@@ -107,7 +107,7 @@ public class MyArrayList<E> implements IList<E> {
     }
 
     @Override
-    public boolean remove(E key) {
+    public boolean remove(Object key) {
         //找到要删除元素的下标
         int index = indexOf(key);
         if(index == -1) {

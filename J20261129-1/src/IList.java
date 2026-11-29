@@ -16,7 +16,7 @@ public interface IList<E> {
     //修改
     E set(int index,E data);
     //删除第一次出现的指定元素
-    boolean remove(E key);
+    boolean remove(Object key);
     //清空顺序表
     void clear();
 }
