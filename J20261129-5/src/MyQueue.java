@@ -26,7 +26,7 @@ public class MyQueue<E>{
     }
 
     //出队
-    public E pop() {
+    public E poll() {
         if(isEmpty()) {
             return null;
         }
