@@ -8,6 +8,7 @@ public class MyQueue<E> {
             this.val = val;
         }
     }
+
     private ListNode<E> head;
     private ListNode<E> last;
 
