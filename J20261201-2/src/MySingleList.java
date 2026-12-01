@@ -76,6 +76,10 @@ public class MySingleList<E> implements IList<E> {
             addFirst(data);
             return;
         }
+        if(index == len) {
+            addLast(data);
+            return;
+        }
         //找到要添加位置的前一个节点
         ListNode<E> prev = findPrevNodeByIndex(index);
         ListNode<E> node = new ListNode<>(data);
