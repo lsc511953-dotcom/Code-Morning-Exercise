@@ -108,9 +108,9 @@ public class MyArrayList<E> implements IList<E>{
     }
 
     @Override
-    public boolean remove(Object toFind) {
+    public boolean remove(Object key) {
         // 查找目标元素下标
-        int index = indexOf(toFind);
+        int index = indexOf(key);
         if(index == -1) {
             return false;
         }
