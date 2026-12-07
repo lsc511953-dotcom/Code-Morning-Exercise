@@ -1,0 +1,141 @@
+import java.util.Arrays;
+import java.util.Objects;
+
+public class MyArrayList<E> implements IList<E>{
+    private Object[] elem;
+    private int size;
+    private static final int DEFAULT_CAPACITY = 10;
+
+    //默认构造方法
+    public MyArrayList() {
+        elem = new Object[DEFAULT_CAPACITY];
+    }
+
+    //指定容量的构造方法
+    public MyArrayList(int k) {
+        if(k <= 0) {
+            throw new IllegalArgumentException("初始容量必须大于0");
+        }
+        elem = new Object[k];
+    }
+
+    @Override
+    public void display() {
+        for (int i = 0; i < size; i++) {
+            System.out.print(elem[i] + " ");
+        }
+        System.out.println();
+    }
+
+    @Override
+    public int size() {
+        return size;
+    }
+
+    @Override
+    public boolean contains(Object toFind) {
+       return indexOf(toFind) != -1;
+    }
+
+    @Override
+    public int indexOf(Object toFind) {
+        for (int i = 0; i < size; i++) {
+            if(Objects.equals(elem[i],toFind)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public boolean add(E data) {
+        if(isFull()) {
+            grow();
+        }
+        elem[size] = data;
+        size++;
+        return true;
+    }
+
+    private boolean isFull() {
+        return size == elem.length;
+    }
+
+    private void grow() {
+        elem = Arrays.copyOf(elem,2 * elem.length);
+    }
+
+    @Override
+    public void add(int index,E data) {
+        checkIndex(index);
+        if(isFull()) {
+            grow();
+        }
+        for (int i = size - 1; i >= index ; i--) {
+            elem[i + 1] = elem[i];
+        }
+        elem[index] = data;
+        size++;
+    }
+
+    private void checkIndex(int index) {
+        if(index < 0 || index > size) {
+            throw new IndexOutOfBoundsException("添加元素位置异常");
+        }
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public E get(int index) {
+       checkElement(index);
+       return (E)elem[index];
+    }
+
+    private void checkElement(int index) {
+        if(index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("下标越界异常");
+        }
+    }
+
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public E set(int index, E data) {
+        checkElement(index);
+        E oldVal = (E)elem[index];
+        elem[index] = data;
+        return oldVal;
+    }
+
+    @Override
+    public boolean remove(Object toFind) {
+        // 查找目标元素下标
+        int index = indexOf(toFind);
+        if(index == -1) {
+            return false;
+        }
+        remove(index);
+        return true;
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public E remove(int index) {
+        checkElement(index);
+        E oldVal = (E)elem[index];
+        for (int i = index; i < size - 1 ; i++) {
+            elem[i] = elem[i + 1];
+        }
+        elem[size - 1] = null;
+        size--;
+        return oldVal;
+    }
+
+    @Override
+    public void clear() {
+        for (int i = 0; i < size; i++) {
+            elem[i] = null;
+        }
+        size = 0;
+    }
+}
